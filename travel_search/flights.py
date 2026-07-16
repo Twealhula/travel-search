@@ -50,6 +50,16 @@ from datetime import datetime, timezone
 import requests
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
+# Optional: load a local .env so a custom Fliggy credential override
+# (FLIGGY_API_KEY / FLIGGY_SIGN_SECRET, read at module load below) can live in a
+# gitignored file rather than the shell environment. No-op if python-dotenv
+# isn't installed or there's no .env — flights are keyless and never require it.
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 # ---------------------------------------------------------------------------
 # Shared plumbing
 # ---------------------------------------------------------------------------
