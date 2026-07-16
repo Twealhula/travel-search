@@ -1,0 +1,10 @@
+# travel-search runtime dependencies.
+# For the packaged install (`pip install -e .`) these come from pyproject.toml;
+# this file is the plain-pip path (`pip install -r requirements.txt`).
+requests>=2.32
+cryptography>=43
+python-dotenv>=1.0
+pydantic>=2.7
+curl-cffi>=0.7
+ratelimit>=2.2
+tenacity>=8.2

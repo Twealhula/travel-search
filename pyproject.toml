@@ -1,0 +1,45 @@
+[project]
+name = "travel-search"
+version = "1.0.0"
+description = "Keyless, multi-source flight & hotel price search over official MCP endpoints"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["flights", "hotels", "travel", "search", "mcp", "kiwi", "google-hotels"]
+authors = [{ name = "Twealhula" }]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+]
+dependencies = [
+    "requests>=2.32",     # all MCP clients + Frankfurter FX
+    "cryptography>=43",   # Fliggy x-ff-ctx AES-GCM signing (flights)
+    "python-dotenv>=1.0", # optional .env auto-load for the DIDA key (hotels)
+    # Vendored google_hotels (hotels): keyless Google Hotels batchexecute client
+    "pydantic>=2.7",
+    "curl-cffi>=0.7",     # Chrome-TLS impersonation for Google batchexecute
+    "ratelimit>=2.2",
+    "tenacity>=8.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/Twealhula/travel-search"
+Repository = "https://github.com/Twealhula/travel-search"
+
+[project.scripts]
+travel-flights = "travel_search.flights:main"
+travel-hotels = "travel_search.hotels:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["travel_search*"]
+
+[tool.setuptools.package-data]
+# Ship the vendored MIT license + provenance notice inside the wheel.
+"travel_search.vendor.google_hotels" = ["LICENSE", "NOTICE.md"]
